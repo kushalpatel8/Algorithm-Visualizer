@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="emerald">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALGO STUDIO — Interactive Algorithm Visualizer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🧠</div>
+        <div>
+          <div class="brand-title">ALGO STUDIO</div>
+          <div class="brand-subtitle">Interactive Visualizer</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section-label">CATEGORIES</div>
+      <nav class="category-list" id="categoryList" aria-label="Algorithm categories">
+        <button class="category-item active" data-category="sorting">🔢 Sorting</button>
+        <button class="category-item" data-category="searching">🔍 Searching</button>
+        <button class="category-item" data-category="graph">🌐 Graphs</button>
+        <button class="category-item" data-category="tree">🌲 Trees (BST)</button>
+        <button class="category-item" data-category="dp">🧩 Dynamic Prog.</button>
+        <button class="category-item" data-category="sliding">🪟 Sliding Window</button>
+        <button class="category-item" data-category="string">🔤 String Search</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <label class="sidebar-section-label" for="themeSelect">THEME</label>
+        <select id="themeSelect" class="control-select" aria-label="Theme">
+          <option value="emerald">🌿 Emerald Studio</option>
+          <option value="sunset">🌆 Sunset Amber</option>
+          <option value="violet">🔮 Cyberpunk Violet</option>
+          <option value="monokai">⚡ Monokai Pro</option>
+          <option value="light">☀️ Nordic Light</option>
+        </select>
+        <div class="author-note">
+          Built by <a href="https://github.com/kushalpatel8/Algorithm-Visualizer" target="_blank" rel="noopener">Kushal Patel</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-area">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="top-left">
+          <button id="menuToggle" class="icon-btn mobile-only" aria-label="Toggle menu">☰</button>
+          <div class="algo-picker-wrap">
+            <label for="algoSelect" class="field-label">Algorithm</label>
+            <select id="algoSelect" class="control-select"></select>
+          </div>
+          <div class="custom-inputs" id="customInputs"></div>
+        </div>
+
+        <div class="complexity-badge" id="complexityBadge">
+          <span class="badge-chip">Best: <strong id="compBest">-</strong></span>
+          <span class="badge-chip">Avg: <strong id="compAvg">-</strong></span>
+          <span class="badge-chip">Worst: <strong id="compWorst">-</strong></span>
+          <span class="badge-chip">Space: <strong id="compSpace">-</strong></span>
+        </div>
+      </header>
+
+      <!-- Status Banner -->
+      <div class="status-banner" id="statusBanner">
+        <span id="statusText">Select an algorithm and press Play or Step to begin.</span>
+        <span class="step-counter" id="stepCounter">Step 0 / 0</span>
+      </div>
+
+      <!-- Visualizer Card -->
+      <section class="visualizer-card" id="visualizerCard">
+        <canvas id="vizCanvas"></canvas>
+        <div id="domStage" class="dom-stage hidden"></div>
+      </section>
+
+      <!-- Playback Controls -->
+      <footer class="controls-bar">
+        <div class="btn-group">
+          <button id="playBtn" class="btn btn-play">▶ Play</button>
+          <button id="pauseBtn" class="btn btn-pause" disabled>⏸ Pause</button>
+          <button id="stepBtn" class="btn btn-step">⏭ Step</button>
+          <button id="resetBtn" class="btn btn-neutral">🔄 Reset</button>
+        </div>
+
+        <div class="speed-group">
+          <label for="speedSlider" class="field-label">⚡ Speed: <strong id="speedValue">25x</strong></label>
+          <input type="range" id="speedSlider" min="1" max="100" value="25" />
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="algorithms.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
